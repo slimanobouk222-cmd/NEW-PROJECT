@@ -1,0 +1,423 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); direction: rtl; background: #0a0a0a; color: white; }
+.nav { background: #0a0a0a; border-bottom: 1px solid #f5c518; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0; }
+.nav-logo { color: #f5c518; font-size: 18px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.nav-links { display: flex; gap: 16px; }
+.nav-links a { color: #aaa; font-size: 12px; text-decoration: none; cursor: pointer; }
+.nav-links a:hover { color: #f5c518; }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.nav-btn { background: #f5c518; color: #0a0a0a; border: none; padding: 6px 14px; border-radius: var(--border-radius-md); font-size: 12px; font-weight: 500; cursor: pointer; }
+.lang-wrapper { position: relative; }
+.lang-btn { background: transparent; color: #f5c518; border: 1px solid #f5c518; padding: 6px 10px; border-radius: var(--border-radius-md); font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+.lang-dropdown { position: absolute; top: calc(100% + 6px); left: 0; background: #1a1a1a; border: 1px solid #f5c518; border-radius: var(--border-radius-md); display: none; z-index: 100; min-width: 130px; }
+.lang-dropdown.open { display: block; }
+.lang-option { padding: 8px 12px; font-size: 12px; color: #ccc; cursor: pointer; }
+.lang-option:hover, .lang-option.active { background: #f5c518; color: #0a0a0a; }
+
+/* TABS */
+.tabs { display: flex; background: #111; border-bottom: 1px solid #333; }
+.tab { flex: 1; padding: 12px; text-align: center; font-size: 12px; color: #888; cursor: pointer; border-bottom: 2px solid transparent; }
+.tab.active { color: #f5c518; border-bottom: 2px solid #f5c518; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* HERO */
+.hero { background: #0a0a0a; padding: 36px 24px; text-align: center; border-bottom: 2px solid #f5c518; }
+.site-name-tag { font-size: 11px; color: #f5c518; letter-spacing: 3px; margin-bottom: 10px; }
+.hero h1 { font-size: 26px; font-weight: 500; margin-bottom: 10px; line-height: 1.4; }
+.hero h1 span { color: #f5c518; }
+.hero p { font-size: 13px; color: #888; margin-bottom: 20px; line-height: 1.7; }
+.hero-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.btn-primary { background: #f5c518; color: #0a0a0a; border: none; padding: 9px 20px; border-radius: var(--border-radius-md); font-size: 13px; font-weight: 500; cursor: pointer; }
+.btn-secondary { background: transparent; color: #f5c518; border: 1px solid #f5c518; padding: 9px 20px; border-radius: var(--border-radius-md); font-size: 13px; cursor: pointer; }
+.stats-bar { background: #f5c518; padding: 14px 24px; display: flex; justify-content: space-around; }
+.stat { text-align: center; }
+.stat-num { font-size: 18px; font-weight: 500; color: #0a0a0a; }
+.stat-label { font-size: 10px; color: #0a0a0a; opacity: 0.7; }
+
+/* SECTIONS */
+.section { padding: 28px 20px; background: #111; }
+.section.dark { background: #0a0a0a; }
+.section-title { font-size: 18px; font-weight: 500; color: #f5c518; margin-bottom: 4px; text-align: center; }
+.section-divider { width: 36px; height: 2px; background: #f5c518; margin: 0 auto 6px; }
+.section-sub { font-size: 12px; color: #888; text-align: center; margin-bottom: 20px; }
+
+/* FEATURES */
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.feature-card { background: #1a1a1a; border: 0.5px solid #333; border-radius: var(--border-radius-lg); padding: 14px; text-align: center; }
+.feature-icon { width: 40px; height: 40px; border-radius: 50%; background: #f5c518; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+.feature-icon i { color: #0a0a0a; font-size: 18px; }
+.feature-title { font-size: 12px; font-weight: 500; color: #f5c518; margin-bottom: 4px; }
+.feature-desc { font-size: 10px; color: #888; line-height: 1.6; }
+
+/* PROGRAMS */
+.programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.program-card { background: #1a1a1a; border: 0.5px solid #333; border-radius: var(--border-radius-lg); overflow: hidden; }
+.program-img { background: #0a0a0a; border-bottom: 2px solid #f5c518; height: 70px; display: flex; align-items: center; justify-content: center; position: relative; }
+.program-img i { font-size: 30px; color: #f5c518; }
+.program-badge { position: absolute; top: 6px; right: 6px; background: #f5c518; color: #0a0a0a; font-size: 9px; padding: 2px 7px; border-radius: 20px; font-weight: 500; }
+.program-body { padding: 10px; }
+.program-name { font-size: 12px; font-weight: 500; color: #f5c518; margin-bottom: 3px; }
+.program-meta { font-size: 10px; color: #888; margin-bottom: 7px; }
+.program-btn { width: 100%; background: #f5c518; color: #0a0a0a; border: none; padding: 6px; border-radius: var(--border-radius-md); font-size: 11px; font-weight: 500; cursor: pointer; }
+
+/* TRACKER */
+.tracker-card { background: #1a1a1a; border: 0.5px solid #333; border-radius: var(--border-radius-lg); padding: 18px; }
+.tracker-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.tracker-title { font-size: 14px; font-weight: 500; color: #f5c518; }
+.tracker-period { font-size: 11px; color: #888; }
+.progress-items { display: flex; flex-direction: column; gap: 10px; }
+.progress-item { display: flex; flex-direction: column; gap: 4px; }
+.progress-label { display: flex; justify-content: space-between; font-size: 11px; }
+.progress-bar { height: 5px; background: #333; border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; background: #f5c518; }
+
+/* NUTRITION */
+.nutrition-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.nutrition-card { background: #1a1a1a; border: 0.5px solid #333; border-radius: var(--border-radius-lg); padding: 12px; text-align: center; }
+.nutrition-num { font-size: 20px; font-weight: 500; color: #f5c518; }
+.nutrition-label { font-size: 10px; color: #888; margin-top: 2px; }
+
+/* QA */
+.qa-list { display: flex; flex-direction: column; gap: 8px; }
+.qa-item { background: #1a1a1a; border: 0.5px solid #333; border-radius: var(--border-radius-lg); padding: 12px 14px; }
+.qa-q { font-size: 12px; font-weight: 500; color: #f5c518; display: flex; justify-content: space-between; gap: 8px; }
+.qa-a { font-size: 11px; color: #888; margin-top: 6px; line-height: 1.6; }
+.qa-badge { background: #f5c518; color: #0a0a0a; font-size: 9px; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+
+/* OWNER PANEL */
+.owner-banner { background: #1a1a1a; border: 1px solid #f5c518; border-radius: var(--border-radius-lg); padding: 16px 20px; margin: 20px; display: flex; align-items: center; gap: 14px; }
+.owner-avatar { width: 48px; height: 48px; border-radius: 50%; background: #f5c518; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.owner-avatar i { color: #0a0a0a; font-size: 24px; }
+.owner-info { flex: 1; }
+.owner-name { font-size: 14px; font-weight: 500; color: #f5c518; }
+.owner-role { font-size: 11px; color: #888; }
+.owner-badge { background: #f5c518; color: #0a0a0a; font-size: 10px; padding: 2px 10px; border-radius: 20px; font-weight: 500; white-space: nowrap; }
+
+/* GLIDE CARDS */
+.glide-section { padding: 20px; background: #0a0a0a; }
+.glide-title { font-size: 13px; color: #888; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+.glide-title i { color: #f5c518; }
+.glide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.glide-card { background: #1a1a1a; border: 1px dashed #444; border-radius: var(--border-radius-lg); padding: 14px; cursor: pointer; transition: border-color 0.2s; }
+.glide-card:hover { border-color: #f5c518; }
+.glide-card-icon { font-size: 22px; color: #f5c518; margin-bottom: 8px; }
+.glide-card-title { font-size: 12px; font-weight: 500; color: #f5c518; margin-bottom: 4px; }
+.glide-card-desc { font-size: 10px; color: #666; line-height: 1.5; }
+.glide-tag { display: inline-block; background: #333; color: #f5c518; font-size: 9px; padding: 2px 7px; border-radius: 10px; margin-top: 6px; }
+
+/* CHAT PREVIEW */
+.chat-preview { background: #1a1a1a; border: 0.5px solid #333; border-radius: var(--border-radius-lg); overflow: hidden; }
+.chat-header { background: #0a0a0a; border-bottom: 1px solid #f5c518; padding: 10px 14px; display: flex; align-items: center; gap: 8px; }
+.chat-header i { color: #f5c518; font-size: 16px; }
+.chat-header span { font-size: 12px; font-weight: 500; color: #f5c518; }
+.chat-online { font-size: 10px; color: #4caf50; margin-right: auto; }
+.chat-msgs { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.msg { max-width: 75%; }
+.msg.trainer { align-self: flex-start; }
+.msg.trainee { align-self: flex-end; }
+.msg-bubble { padding: 8px 12px; border-radius: 12px; font-size: 11px; line-height: 1.5; }
+.msg.trainer .msg-bubble { background: #f5c518; color: #0a0a0a; border-radius: 12px 12px 12px 0; }
+.msg.trainee .msg-bubble { background: #333; color: #ddd; border-radius: 12px 12px 0 12px; }
+.msg-time { font-size: 9px; color: #666; margin-top: 3px; }
+.msg.trainee .msg-time { text-align: left; }
+.chat-input { border-top: 0.5px solid #333; padding: 10px 12px; display: flex; gap: 8px; align-items: center; }
+.chat-input-field { flex: 1; background: #0a0a0a; border: 0.5px solid #444; border-radius: 20px; padding: 7px 14px; font-size: 11px; color: #888; }
+.chat-send { background: #f5c518; color: #0a0a0a; border: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+
+/* FOOTER */
+.footer { background: #0a0a0a; border-top: 1px solid #f5c518; padding: 16px 24px; text-align: center; border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg); }
+.footer p { color: #666; font-size: 11px; }
+.footer span { color: #f5c518; }
+</style>
+
+<h2 class="sr-only">موقع THE DUNGEON18 - النسخة الكاملة</h2>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-logo"><i class="ti ti-barbell" aria-hidden="true"></i> THE DUNGEON<span style="color:#f5c518;font-weight:500">18</span></div>
+  <div class="nav-links">
+    <a onclick="showTab('home')">الرئيسية</a>
+    <a onclick="showTab('programs')">التمارين</a>
+    <a onclick="showTab('nutrition')">التغذية</a>
+    <a onclick="showTab('chat')">الدردشة</a>
+    <a onclick="showTab('owner')">لوحة المدرب</a>
+  </div>
+  <div class="nav-actions">
+    <div class="lang-wrapper">
+      <button class="lang-btn" onclick="toggleLang()"><i class="ti ti-world" aria-hidden="true"></i><span id="langLabel">ع</span><i class="ti ti-chevron-down" aria-hidden="true"></i></button>
+      <div class="lang-dropdown" id="langDropdown">
+        <div class="lang-option active" onclick="setLang('ar')">🇩🇿 العربية</div>
+        <div class="lang-option" onclick="setLang('en')">🇬🇧 English</div>
+        <div class="lang-option" onclick="setLang('fr')">🇫🇷 Français</div>
+      </div>
+    </div>
+    <button class="nav-btn">تسجيل مجاني</button>
+  </div>
+</div>
+
+<!-- TABS NAV -->
+<div class="tabs">
+  <div class="tab active" onclick="showTab('home')"><i class="ti ti-home" aria-hidden="true"></i> الرئيسية</div>
+  <div class="tab" onclick="showTab('programs')"><i class="ti ti-barbell" aria-hidden="true"></i> التمارين</div>
+  <div class="tab" onclick="showTab('nutrition')"><i class="ti ti-salad" aria-hidden="true"></i> التغذية</div>
+  <div class="tab" onclick="showTab('chat')"><i class="ti ti-message-circle" aria-hidden="true"></i> الدردشة</div>
+  <div class="tab" onclick="showTab('owner')"><i class="ti ti-shield" aria-hidden="true"></i> المدرب</div>
+</div>
+
+<!-- HOME TAB -->
+<div class="tab-content active" id="tab-home">
+  <div class="hero">
+    <div class="site-name-tag">THE DUNGEON 18</div>
+    <h1>ابنِ جسمك بـ<span> الطريقة الصحيحة</span></h1>
+    <p>برامج تدريبية علمية، تغذية مخصصة، وتتبع تقدمك<br>كل ما تحتاجه في مكان واحد</p>
+    <div class="hero-btns">
+      <button class="btn-primary">ابدأ الآن مجاناً</button>
+      <button class="btn-secondary">شاهد كيف يعمل</button>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">+5000</div><div class="stat-label">مستخدم نشط</div></div>
+    <div class="stat"><div class="stat-num">150+</div><div class="stat-label">تمرين مشروح</div></div>
+    <div class="stat"><div class="stat-num">98%</div><div class="stat-label">نسبة الرضا</div></div>
+    <div class="stat"><div class="stat-num">30+</div><div class="stat-label">برنامج تدريبي</div></div>
+  </div>
+  <div class="section">
+    <div class="section-title">كل ما تحتاجه في مكان واحد</div>
+    <div class="section-divider"></div>
+    <div class="section-sub">مصمم خصيصاً للمبتدئين في رحلتهم لبناء العضلات</div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon"><i class="ti ti-calendar-event" aria-hidden="true"></i></div><div class="feature-title">برامج مخصصة</div><div class="feature-desc">خطط حسب مستواك وهدفك</div></div>
+      <div class="feature-card"><div class="feature-icon"><i class="ti ti-player-play" aria-hidden="true"></i></div><div class="feature-title">مكتبة التمارين</div><div class="feature-desc">فيديوهات وصور توضيحية</div></div>
+      <div class="feature-card"><div class="feature-icon"><i class="ti ti-chart-line" aria-hidden="true"></i></div><div class="feature-title">تتبع التقدم</div><div class="feature-desc">سجّل وزنك وقياساتك</div></div>
+      <div class="feature-card"><div class="feature-icon"><i class="ti ti-salad" aria-hidden="true"></i></div><div class="feature-title">دليل التغذية</div><div class="feature-desc">بروتين ومكملات موثوقة</div></div>
+      <div class="feature-card"><div class="feature-icon"><i class="ti ti-message-circle" aria-hidden="true"></i></div><div class="feature-title">دردشة مباشرة</div><div class="feature-desc">تواصل مع مدربك مباشرة</div></div>
+      <div class="feature-card"><div class="feature-icon"><i class="ti ti-user-circle" aria-hidden="true"></i></div><div class="feature-title">حساب شخصي</div><div class="feature-desc">كل بياناتك في مكان واحد</div></div>
+    </div>
+  </div>
+
+  <!-- GLIDE FEATURES -->
+  <div class="glide-section">
+    <div class="glide-title"><i class="ti ti-tool" aria-hidden="true"></i> ميزات ستُضاف عبر Glide</div>
+    <div class="glide-grid">
+      <div class="glide-card">
+        <div class="glide-card-icon"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+        <div class="glide-card-title">نظام الملكية والصلاحيات</div>
+        <div class="glide-card-desc">أنت المالك، تضيف مدربين وتحدد صلاحياتهم، وكل مدرب يرى متدربيه فقط</div>
+        <span class="glide-tag">Glide Roles & Permissions</span>
+      </div>
+      <div class="glide-card">
+        <div class="glide-card-icon"><i class="ti ti-messages" aria-hidden="true"></i></div>
+        <div class="glide-card-title">دردشة حقيقية مع المتدربين</div>
+        <div class="glide-card-desc">دردشة فورية بين المدرب ومتدربيه، مشاركة صور وفيديوهات وملفات</div>
+        <span class="glide-tag">Glide Chat Component</span>
+      </div>
+      <div class="glide-card">
+        <div class="glide-card-icon"><i class="ti ti-bell" aria-hidden="true"></i></div>
+        <div class="glide-card-title">إشعارات تلقائية</div>
+        <div class="glide-card-desc">تنبيهات للمتدربين عند إضافة برنامج جديد أو موعد تدريب</div>
+        <span class="glide-tag">Glide Notifications</span>
+      </div>
+      <div class="glide-card">
+        <div class="glide-card-icon"><i class="ti ti-credit-card" aria-hidden="true"></i></div>
+        <div class="glide-card-title">نظام الدفع والاشتراكات</div>
+        <div class="glide-card-desc">متدربون مجانيون وآخرون مدفوعون، مع إدارة الاشتراكات الشهرية</div>
+        <span class="glide-tag">Glide Payments</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAMS TAB -->
+<div class="tab-content" id="tab-programs">
+  <div class="section dark" style="padding-top:24px">
+    <div class="section-title">برامج التدريب</div>
+    <div class="section-divider"></div>
+    <div class="section-sub">اختر البرنامج المناسب لمستواك</div>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-img"><i class="ti ti-star" aria-hidden="true"></i><span class="program-badge">مبتدئ</span></div>
+        <div class="program-body"><div class="program-name">برنامج الأساسيات</div><div class="program-meta">8 أسابيع | 3 أيام/أسبوع</div><button class="program-btn">ابدأ البرنامج</button></div>
+      </div>
+      <div class="program-card">
+        <div class="program-img"><i class="ti ti-flame" aria-hidden="true"></i><span class="program-badge">متوسط</span></div>
+        <div class="program-body"><div class="program-name">بناء الكتلة العضلية</div><div class="program-meta">12 أسبوع | 4 أيام/أسبوع</div><button class="program-btn">ابدأ البرنامج</button></div>
+      </div>
+      <div class="program-card">
+        <div class="program-img"><i class="ti ti-trophy" aria-hidden="true"></i><span class="program-badge">متقدم</span></div>
+        <div class="program-body"><div class="program-name">التحدي المتقدم</div><div class="program-meta">16 أسبوع | 5 أيام/أسبوع</div><button class="program-btn">ابدأ البرنامج</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">تتبع تقدمك</div>
+    <div class="section-divider"></div>
+    <div class="section-sub">راقب تطورك أسبوعاً بعد أسبوع</div>
+    <div class="tracker-card">
+      <div class="tracker-header"><span class="tracker-title">إحصائيات هذا الشهر</span><span class="tracker-period">يونيو 2026</span></div>
+      <div class="progress-items">
+        <div class="progress-item"><div class="progress-label"><span style="color:#888">الوزن المستهدف</span><span style="color:#f5c518">75 كغ / 80 كغ</span></div><div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div></div>
+        <div class="progress-item"><div class="progress-label"><span style="color:#888">التمارين المنجزة</span><span style="color:#f5c518">18 / 24</span></div><div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div></div>
+        <div class="progress-item"><div class="progress-label"><span style="color:#888">البروتين اليومي</span><span style="color:#f5c518">120g / 160g</span></div><div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NUTRITION TAB -->
+<div class="tab-content" id="tab-nutrition">
+  <div class="section dark" style="padding-top:24px">
+    <div class="section-title">دليل التغذية اليومية</div>
+    <div class="section-divider"></div>
+    <div class="section-sub">توزيع المغذيات لشخص وزنه 75 كغ</div>
+    <div class="nutrition-grid">
+      <div class="nutrition-card"><div class="nutrition-num">2800</div><div class="nutrition-label">سعرة حرارية</div></div>
+      <div class="nutrition-card"><div class="nutrition-num">160g</div><div class="nutrition-label">بروتين</div></div>
+      <div class="nutrition-card"><div class="nutrition-num">350g</div><div class="nutrition-label">كربوهيدرات</div></div>
+      <div class="nutrition-card"><div class="nutrition-num">80g</div><div class="nutrition-label">دهون صحية</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">أكثر الأسئلة شيوعاً</div>
+    <div class="section-divider"></div>
+    <div class="qa-list">
+      <div class="qa-item"><div class="qa-q"><span>كم مرة يجب أن أتمرن في الأسبوع؟</span><span class="qa-badge">إجابة</span></div><div class="qa-a">للمبتدئين يُنصح بـ 3 أيام في الأسبوع مع أيام راحة بينها للتعافي العضلي الكامل.</div></div>
+      <div class="qa-item"><div class="qa-q"><span>هل أحتاج مكملات غذائية من البداية؟</span><span class="qa-badge">إجابة</span></div><div class="qa-a">لا، الغذاء الطبيعي كافٍ في البداية. يمكن إضافة الواي بروتين لاحقاً عند الحاجة.</div></div>
+      <div class="qa-item"><div class="qa-q"><span>متى سأرى نتائج في بناء العضلات؟</span><span class="qa-badge">إجابة</span></div><div class="qa-a">مع الالتزام، تبدأ النتائج بالظهور بين 6 و12 أسبوعاً.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT TAB -->
+<div class="tab-content" id="tab-chat">
+  <div style="padding:20px">
+    <div class="section-title" style="margin-bottom:4px">الدردشة مع المدرب</div>
+    <div class="section-divider"></div>
+    <div class="section-sub">تواصل مباشر مع مدربك — شارك صورك وتقدمك</div>
+    <div class="chat-preview">
+      <div class="chat-header">
+        <i class="ti ti-user-circle" aria-hidden="true"></i>
+        <span>المدرب — THE DUNGEON18</span>
+        <span class="chat-online">● متصل الآن</span>
+      </div>
+      <div class="chat-msgs">
+        <div class="msg trainer">
+          <div class="msg-bubble">أهلاً! كيف كان تمرين اليوم؟ 💪</div>
+          <div class="msg-time">10:30 ص</div>
+        </div>
+        <div class="msg trainee">
+          <div class="msg-bubble">ممتاز! أنهيت كل التمارين</div>
+          <div class="msg-time">10:32 ص</div>
+        </div>
+        <div class="msg trainer">
+          <div class="msg-bubble">رائع! شاركني صورة لأرى التقدم 📸</div>
+          <div class="msg-time">10:33 ص</div>
+        </div>
+        <div class="msg trainee">
+          <div class="msg-bubble">سأرسلها الآن!</div>
+          <div class="msg-time">10:34 ص</div>
+        </div>
+      </div>
+      <div class="chat-input">
+        <div class="chat-input-field">اكتب رسالة...</div>
+        <button class="chat-send"><i class="ti ti-send" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div style="margin-top:14px;background:#1a1a1a;border:1px dashed #444;border-radius:var(--border-radius-lg);padding:14px;">
+      <div style="font-size:11px;color:#f5c518;margin-bottom:6px;display:flex;align-items:center;gap:6px;"><i class="ti ti-tool" aria-hidden="true"></i> ستُضاف عبر Glide</div>
+      <div style="font-size:10px;color:#666;line-height:1.7;">✦ دردشة حقيقية فورية بين المدرب والمتدرب<br>✦ مشاركة صور وفيديوهات وملفات<br>✦ كل مدرب يرى محادثات متدربيه فقط<br>✦ إشعارات فورية عند وصول رسالة جديدة</div>
+      <span style="display:inline-block;background:#333;color:#f5c518;font-size:9px;padding:2px 8px;border-radius:10px;margin-top:8px;">Glide Chat Component</span>
+    </div>
+  </div>
+</div>
+
+<!-- OWNER PANEL TAB -->
+<div class="tab-content" id="tab-owner">
+  <div style="padding:20px">
+    <div class="section-title" style="margin-bottom:4px">لوحة تحكم المالك</div>
+    <div class="section-divider"></div>
+    <div class="section-sub">أنت المالك الوحيد لـ THE DUNGEON18</div>
+
+    <div class="owner-banner">
+      <div class="owner-avatar"><i class="ti ti-crown" aria-hidden="true"></i></div>
+      <div class="owner-info">
+        <div class="owner-name">المالك — THE DUNGEON18</div>
+        <div class="owner-role">مدرب رئيسي | صلاحيات كاملة</div>
+      </div>
+      <span class="owner-badge">OWNER</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;">
+      <div style="background:#1a1a1a;border:0.5px solid #333;border-radius:var(--border-radius-lg);padding:14px;text-align:center;">
+        <div style="font-size:24px;font-weight:500;color:#f5c518;">12</div>
+        <div style="font-size:10px;color:#888;">متدرب نشط</div>
+      </div>
+      <div style="background:#1a1a1a;border:0.5px solid #333;border-radius:var(--border-radius-lg);padding:14px;text-align:center;">
+        <div style="font-size:24px;font-weight:500;color:#f5c518;">3</div>
+        <div style="font-size:10px;color:#888;">مدربون معينون</div>
+      </div>
+      <div style="background:#1a1a1a;border:0.5px solid #333;border-radius:var(--border-radius-lg);padding:14px;text-align:center;">
+        <div style="font-size:24px;font-weight:500;color:#f5c518;">8</div>
+        <div style="font-size:10px;color:#888;">برامج منشورة</div>
+      </div>
+      <div style="background:#1a1a1a;border:0.5px solid #333;border-radius:var(--border-radius-lg);padding:14px;text-align:center;">
+        <div style="font-size:24px;font-weight:500;color:#f5c518;">98%</div>
+        <div style="font-size:10px;color:#888;">نسبة الرضا</div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;background:#1a1a1a;border:0.5px solid #333;border-radius:var(--border-radius-lg);padding:14px;">
+      <div style="font-size:12px;font-weight:500;color:#f5c518;margin-bottom:10px;">المدربون المعينون</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:10px;padding:8px;background:#0a0a0a;border-radius:var(--border-radius-md);">
+          <div style="width:32px;height:32px;border-radius:50%;background:#f5c518;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-user" style="color:#0a0a0a;font-size:16px" aria-hidden="true"></i></div>
+          <div style="flex:1"><div style="font-size:11px;color:white;">أحمد — مدرب القوة</div><div style="font-size:10px;color:#888;">4 متدربين</div></div>
+          <span style="background:#1a1a1a;border:1px solid #f5c518;color:#f5c518;font-size:9px;padding:2px 8px;border-radius:10px;">مدرب</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:8px;background:#0a0a0a;border-radius:var(--border-radius-md);">
+          <div style="width:32px;height:32px;border-radius:50%;background:#f5c518;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-user" style="color:#0a0a0a;font-size:16px" aria-hidden="true"></i></div>
+          <div style="flex:1"><div style="font-size:11px;color:white;">كريم — مدرب التغذية</div><div style="font-size:10px;color:#888;">5 متدربين</div></div>
+          <span style="background:#1a1a1a;border:1px solid #f5c518;color:#f5c518;font-size:9px;padding:2px 8px;border-radius:10px;">مدرب</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;background:#1a1a1a;border:1px dashed #444;border-radius:var(--border-radius-lg);padding:14px;">
+      <div style="font-size:11px;color:#f5c518;margin-bottom:6px;display:flex;align-items:center;gap:6px;"><i class="ti ti-tool" aria-hidden="true"></i> ستُضاف عبر Glide</div>
+      <div style="font-size:10px;color:#666;line-height:1.7;">✦ إضافة مدربين جدد وتحديد صلاحياتهم بضغطة<br>✦ كل مدرب لا يرى إلا متدربيه الخاصين<br>✦ أنت ترى كل شيء كمالك<br>✦ إمكانية إزالة أو تعليق أي حساب</div>
+      <span style="display:inline-block;background:#333;color:#f5c518;font-size:9px;padding:2px 8px;border-radius:10px;margin-top:8px;">Glide Roles & Permissions</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>© 2026 <span>THE DUNGEON 18</span> — رحلتك نحو جسمك المثالي تبدأ هنا</p>
+</div>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  const tabs = ['home','programs','nutrition','chat','owner'];
+  const idx = tabs.indexOf(name);
+  if (idx >= 0) document.querySelectorAll('.tab')[idx].classList.add('active');
+}
+function toggleLang() {
+  document.getElementById('langDropdown').classList.toggle('open');
+}
+function setLang(lang) {
+  const labels = {ar:'ع', en:'EN', fr:'FR'};
+  document.getElementById('langLabel').textContent = labels[lang];
+  document.getElementById('langDropdown').classList.remove('open');
+  document.querySelectorAll('.lang-option').forEach((opt,i) => {
+    opt.classList.toggle('active', ['ar','en','fr'][i] === lang);
+  });
+  document.body.style.direction = lang === 'ar' ? 'rtl' : 'ltr';
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.lang-wrapper')) document.getElementById('langDropdown').classList.remove('open');
+});
+</script>
